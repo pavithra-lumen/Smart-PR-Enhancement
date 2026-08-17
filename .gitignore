@@ -1,0 +1,10 @@
+# Environment / secrets — never commit
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated reports
+copilot-pr-resolution-*.md
+fork-sync-report.md

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">PR Copilot Helper dashboard preview</title>
+  <desc id="desc">Dark dashboard with report navigation, live summary cards, and an Azure OpenAI assistant panel.</desc>
+  <rect width="1400" height="760" fill="#090e18"/>
+  <rect x="0" y="0" width="1400" height="72" fill="#0e1726"/>
+  <rect x="0" y="72" width="410" height="688" fill="#101a2b"/>
+  <rect x="410" y="72" width="990" height="688" fill="#0b111d"/>
+  <rect x="930" y="0" width="470" height="760" fill="#0e1726"/>
+  <path d="M930 0v760" stroke="#26364e"/>
+  <text x="28" y="46" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700">PR Copilot Helper</text>
+  <circle cx="298" cy="36" r="8" fill="#22c55e"/>
+  <text x="316" y="44" fill="#a7f3d0" font-family="Segoe UI, sans-serif" font-size="17">Live</text>
+  <text x="972" y="46" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="24" font-weight="700">PR Assistant</text>
+  <rect x="1225" y="20" width="52" height="30" rx="15" fill="#16a34a"/>
+  <text x="1238" y="41" fill="white" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">AI</text>
+  <rect x="18" y="96" width="365" height="48" rx="8" fill="#0b1321" stroke="#334155"/>
+  <text x="38" y="127" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="18">Search reports...</text>
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="18" y="165" width="365" height="118" rx="12" fill="#18263b" stroke="#334155"/>
+    <text x="42" y="200" fill="#f8fafc" font-size="19" font-weight="700">copilot-pr-resolution-565.md</text>
+    <rect x="42" y="216" width="103" height="25" rx="6" fill="#16a36a"/>
+    <text x="54" y="234" fill="white" font-size="14">PR Analysis</text>
+    <text x="42" y="264" fill="#94a3b8" font-size="15">PR #565   |   98.2 KB</text>
+    <rect x="18" y="299" width="365" height="118" rx="12" fill="#121e31" stroke="#334155"/>
+    <text x="42" y="334" fill="#f8fafc" font-size="19" font-weight="700">copilot-pr-resolution-498.md</text>
+    <text x="42" y="370" fill="#94a3b8" font-size="15">PR Analysis   |   PR #498</text>
+    <rect x="18" y="433" width="365" height="118" rx="12" fill="#121e31" stroke="#334155"/>
+    <text x="42" y="468" fill="#f8fafc" font-size="19" font-weight="700">jenkins-scan-report.md</text>
+    <rect x="42" y="484" width="82" height="25" rx="6" fill="#d97706"/>
+    <text x="55" y="502" fill="white" font-size="14">Jenkins</text>
+    <text x="42" y="532" fill="#94a3b8" font-size="15">Build health and failure analysis</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="450" y="110" width="200" height="116" rx="14" fill="#17243a" stroke="#334155"/>
+    <text x="550" y="164" text-anchor="middle" fill="#60a5fa" font-size="38" font-weight="700">17</text>
+    <text x="550" y="196" text-anchor="middle" fill="#94a3b8" font-size="17">Total Reports</text>
+    <rect x="674" y="110" width="200" height="116" rx="14" fill="#17243a" stroke="#334155"/>
+    <text x="774" y="164" text-anchor="middle" fill="#34d399" font-size="38" font-weight="700">14</text>
+    <text x="774" y="196" text-anchor="middle" fill="#94a3b8" font-size="17">PR Resolutions</text>
+    <text x="450" y="284" fill="#38bdf8" font-size="25" font-weight="700">Server Live Summary</text>
+    <text x="450" y="337" fill="#38bdf8" font-size="25" font-weight="700">Open PR Dashboard</text>
+    <rect x="450" y="380" width="424" height="82" rx="14" fill="#17243a" stroke="#334155"/>
+    <text x="476" y="429" fill="#60a5fa" font-size="21" font-weight="700">Recent Open PRs</text>
+    <rect x="450" y="484" width="424" height="82" rx="14" fill="#17243a" stroke="#334155"/>
+    <text x="476" y="533" fill="#60a5fa" font-size="21" font-weight="700">Recent Merged PRs</text>
+  </g>
+  <rect x="954" y="100" width="410" height="220" rx="14" fill="#1b2a40"/>
+  <text x="980" y="145" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700">Hi! I'm your PR Analysis Assistant.</text>
+  <text x="980" y="184" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="18">Ask me anything about:</text>
+  <text x="990" y="220" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="17">• PR comments and suggested code fixes</text>
+  <text x="990" y="252" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="17">• Jenkins and CI pipeline failures</text>
+  <text x="990" y="284" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="17">• Code quality and review guidance</text>
+  <rect x="954" y="650" width="410" height="60" rx="10" fill="#17243a" stroke="#334155"/>
+  <text x="978" y="687" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="16">Ask about any PR, code review, or CI/CD failure...</text>
+  <text x="954" y="740" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="15">Powered by Azure OpenAI</text>
+</svg>

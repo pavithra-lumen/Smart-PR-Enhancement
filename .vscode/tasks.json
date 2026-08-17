@@ -1,0 +1,309 @@
+{
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "prNumber",
+            "type": "promptString",
+            "description": "Pull Request number (e.g. 42)"
+        }
+    ],
+    "tasks": [
+        // ─────────────────────────────────────────────────────────────
+        // Report Viewer
+        // ─────────────────────────────────────────────────────────────
+        {
+            "label": "Launch Report Viewer (UI)",
+            "detail": "Start local web UI at http://localhost:8080 to browse all generated reports",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "viewer.py"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        // ─────────────────────────────────────────────────────────────
+        // PR Comment Resolution tasks
+        // ─────────────────────────────────────────────────────────────
+        {
+            "label": "Resolve PR Comments (AI)",
+            "detail": "Fetch PR comments and generate AI-powered resolution report using Azure OpenAI",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Resolve PR Comments (Copilot-only, AI)",
+            "detail": "Same as above but filters to Copilot-authored comments only",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}",
+                "--copilot-only"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Resolve PR Comments (No AI / Static)",
+            "detail": "Generate resolution report with static templates — no Azure OpenAI call",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}",
+                "--no-ai"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Resolve PR Comments (Dummy / Test)",
+            "detail": "Run with sample comments (no GitHub API call) to test Azure OpenAI integration",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--dummy",
+                "--owner", "pavithra-lumen",
+                "--repo",  "EIS-Unified-Test-Automation",
+                "--pr",    "1"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        // ─────────────────────────────────────────────────────────────
+        // Fork sync tasks
+        // ─────────────────────────────────────────────────────────────
+        {
+            "label": "Sync Fork with Upstream",
+            "detail": "Merge new upstream commits (CenturyLinkFederal) into fork (pavithra-lumen) via GitHub API",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/sync-fork.ps1"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Sync Fork (Dry Run)",
+            "detail": "Check if fork is behind upstream — report only, no changes made",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/sync-fork.ps1",
+                "-DryRun"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        // ─────────────────────────────────────────────────────────────
+        // Combined workflow
+        // ─────────────────────────────────────────────────────────────
+        {
+            "label": "Full Check — All-in-One PR Analysis (AI)",
+            "detail": "Open PRs + version + code context + resolve ALL comments (Copilot & reviewers) + notify approvers",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}",
+                "--full-check"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Auto-Resolve Copilot Comments with Code Context",
+            "detail": "Fetch real file code, post AI fix replies, and resolve Copilot threads",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}",
+                "--auto-resolve",
+                "--with-code-context"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Show Open PRs Summary",
+            "detail": "List all open PRs with QA labels, numbers, branches, and version info",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}",
+                "--show-open-prs",
+                "--no-ai"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Notify Approvers for PR",
+            "detail": "Post a structured alert comment on the PR tagging all requested reviewers",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--pr", "${input:prNumber}",
+                "--notify-approvers",
+                "--show-open-prs",
+                "--no-ai"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Full Workflow: Sync Fork then Resolve PR",
+            "detail": "Sync fork with upstream first, then generate AI resolution report for the PR",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Sync Fork with Upstream",
+                "Resolve PR Comments (AI)"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        // ─────────────────────────────────────────────────────────────
+        // Continuous monitor tasks
+        // ─────────────────────────────────────────────────────────────
+        {
+            "label": "PR Monitor — Continuous Watch (AI)",
+            "detail": "Poll GitHub every 2 min: detect new PRs/comments/Jenkins failures, AI-resolve, Teams alert",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--monitor",
+                "--interval", "120",
+                "--no-jenkins",
+                "--with-code-context",
+                "--notify-approvers",
+                "--show-open-prs"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "PR Monitor — Full Auto-Resolve (AI + Reply + Resolve)",
+            "detail": "Monitor + auto-post AI replies + resolve threads + notify approvers + Teams alerts",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--monitor",
+                "--interval", "120",
+                "--full-check",
+                "--no-jenkins"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "PR Monitor — Reset State and Restart",
+            "detail": "Clear monitor-state.json so all PRs are treated as new, then start monitoring",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "copilot_pr_comment_resolver.py",
+                "--monitor",
+                "--reset-monitor-state",
+                "--no-jenkins",
+                "--interval", "120"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

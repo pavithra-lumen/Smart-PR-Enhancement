@@ -1,0 +1,22 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+
+    "GITHUB_TOKEN": "<your-github-pat-with-repo-scope>",
+    "GITHUB_WEBHOOK_SECRET": "<set-this-in-github-webhook-settings>",
+
+    "AZURE_OPENAI_ENDPOINT": "<https://your-resource.openai.azure.com/>",
+    "AZURE_OPENAI_API_KEY": "<your-azure-openai-key>",
+    "AZURE_OPENAI_DEPLOYMENT": "gpt-4o-mini",
+    "AZURE_OPENAI_API_VERSION": "2024-12-01-preview",
+
+    "REVIEWER_TEAMS_MAP_JSON": "{\"alice\":\"8:orgid:11111111-1111-1111-1111-111111111111\",\"bob\":\"8:orgid:22222222-2222-2222-2222-222222222222\"}",
+
+    "TEAMS_WEBHOOK_URL": "<your-teams-incoming-webhook-url>",
+
+    "STORAGE_CONNECTION_STRING": "UseDevelopmentStorage=true",
+    "STORAGE_TABLE_NAME": "PrMonitorRuns"
+  }
+}

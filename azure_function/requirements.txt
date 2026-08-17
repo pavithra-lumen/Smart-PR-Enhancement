@@ -1,0 +1,5 @@
+# Azure Functions runtime
+azure-functions
+
+# Azure Table Storage (for persisting PR run records)
+azure-data-tables
